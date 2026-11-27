@@ -1,0 +1,94 @@
+
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: Aditya
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            tableExists:
+              tableName: users
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: user_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+
+              - column:
+                  name: address
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: password
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: phone_number
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: email_address
+                  type: VARCHAR(255)
+                  constraints:
+                    unique: true
+
+              - column:
+                  name: version
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 2
+      author: Nemo
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: name
+                  value: "John Doe"
+              - column:
+                  name: user_name
+                  value: "john_doe"
+              - column:
+                  name: address
+                  value: "123 Main Street"
+              - column:
+                  name: password
+                  value: "REPLACE_WITH_BCRYPT_HASH"
+              - column:
+                  name: phone_number
+                  value: "9876543210"
+              - column:
+                  name: email_address
+                  value: "john.doe@example.com"
+              - column:
+                  name: version
+                  valueNumeric: 0
